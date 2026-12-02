@@ -29,7 +29,7 @@ Every rule below comes from a note Daniel actually gave on a delivered version. 
 | 21 | **Opener: her walking in and sitting** (Zaidi 8 v2) | Reinforces rule 4: open on the person doing something. |
 
 ### Documentary-style, off-angle delivery
-Some shoots are documentary style: she speaks to an interviewer off camera rather than into the lens. Daniel's guidance (recorded in the style guide, rules 1 and checklist item 1) is that **a steady, consistent off-camera eyeline is a valid real take**. What disqualifies a take is a *drifting* eyeline, glancing down (reading a phone), or a hesitant, quiet read. Don't reject a confident take just because she isn't looking into the lens.
+Some shoots are documentary style: she speaks to an interviewer off camera rather than into the lens. Daniel's guidance (recorded in the style guide, rules 1 and checklist item 1) is that **a steady, consistent off-camera eyeline is a valid real take**. What disqualifies a take is a *drifting* eyeline, glancing down (reading a phone), or a hesitant, quiet read. Don't reject a confident take just because she isn't looking into the lens. Reconfirmed 29 Nov 2026 as a standing rule: looking away from the lens is not itself a rehearsal sign. Judge takes on confidence, volume, and a steady consistent eyeline. Glancing down at a phone, or a hesitant quiet read, are the real rehearsal signs.
 
 ## 2. How the checks were done (so Build can reproduce them)
 - **Shake:** high-frequency jitter of the *background* (phase correlation or LK optical flow on the frame with the subject masked out, minus a smoothed path). Zaidi 4 flagged anything above ~6 px jitter at 1080 wide; good single-shot windows were ~0.2 px/frame. View a 4 fps strip around each in/out point.
@@ -84,3 +84,13 @@ Montage Reels (Zaidi 4/5): hard cuts on beats, ≥2 beats/shot still apply. Narr
 | 29 | C0143 v1→v2: "buried under the random…" cut off | **Finish every thought.** A line must end on its last word, not mid-phrase; extend or find a full take. | A half sentence breaks trust in the speaker. | seg end 498.45 → 503.15 ("stuff" 502.36–502.95). |
 | 30 | C0143 v2: head-down take | **Speaker must face the lens; reject takes where he looks down for the line.** | Same as rule 1 (real delivery). | 247.65–251.7 head-down → 255.8–257.63 + 258.6–262.4 (needed a new pillar chunk; still pending in v4). |
 | 31 | C0143: duplicated "and it's free" | **Cut duplicated lines; keep the strongest/final instance** (the CTA "it's free"). | Repeating a benefit weakens the CTA. | Photographer line hard end 944.85 (after "for you"); CTA "it's free" kept. |
+
+## 6. Event coverage and raw-footage packages (Nov 2026)
+
+| # | Daniel's note | Rule |
+|---|---|---|
+| 32 | Event tour v4: use wide, medium, and close, any order, wherever the footage allows | **When a beat or stop has all three sizes, use all three**, in whatever order cuts best. The order need not be strictly wide–medium–close. Omit a size that does not exist rather than forcing a weak angle. |
+| 33 | Tour B-roll should land as she gestures at each stop and on the words in her VO | **Match B-roll to the gesture and the line**, not just to the venue section. A pretty shot of the wrong stop is the wrong shot. |
+| 34 | Raw-footage client packages: long, full usable takes | **Deliver long, complete usable takes** (often 6–20 s+), only the steady intended shot. Never include the shaky setup or repositioning at the start or end of a clip (same instinct as rule 15, angle-finding). |
+
+Checklist additions for event / package work: did every stop that has W/M/C use all three? Does each cutaway match the words and the gesture? For a raw package, is every clip a full steady take with handling trimmed off?

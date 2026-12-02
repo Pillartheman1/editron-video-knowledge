@@ -82,3 +82,14 @@ Render after the scene is operated and saved.
 4. No character generator is being started, and no benchmark text is in the script.
 5. Every API call you are unsure of is marked **ASSUMPTION** in the script's printed summary.
 6. The script saves the `.blend` and prints the camera and the action keys before it renders.
+
+## 9. Method flags from later sessions (see generation/LEARNINGS.md)
+
+These are operational notes from real runs, not a style. They are not a substitute for a confirmed look.
+
+- A camera parented behind a black visor will render black. Place a first-person view just forward of the visor surface; leave the visor shader unlit / non-glowing unless the lock says otherwise.
+- Constrain a hand weapon at a named grip empty on the model. After a cut, validate the weapon's local axis against the character's forward vector.
+- Scale emitter effects along the emitter's local axis, not world Z, when the emitter is angled.
+- Measure contacts in the scene (ray or distance to the target surface). Do not QC hits from a glow overlay alone.
+- For CPU Cycles weather: exclude high-count streak / particle objects from shadow and indirect rays when they are only meant to be seen by the camera.
+- On interrupted frame sequences, rewrite only missing frame numbers; do not start a parallel render over finished frames.

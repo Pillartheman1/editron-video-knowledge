@@ -97,3 +97,36 @@ Keep clear: top ~220 px, bottom ~300 px (the v5 review overlay used a 380 px ban
 
 ### Approved reference
 - **C0143 v4** (`/workspace/chainlink-edit/c0143/c0143_v4.mp4`, 77.74 s, −14.9 LUFS, 32 pieces, 0 edge/0 clip audit) is approved: use it as the Devon template. Still missing from it: the head-up "You have no idea who's gonna see this…" line (needs pillar chunk 255.0–263.0).
+
+## 11. Root-cause retrospective + pre-delivery gate (Oct 18 2026, late)
+Daniel: the Chainlink videos still need the most work. Full table: `clients/chainlink-retro.md`. First-pass template: `clients/chainlink-first-pass.md` (C0143 v4).
+**Root pattern:** every miss was checked by *sampling* (whole-file transcript, three stills, a transcript instead of audio) instead of *measuring every join and every frame*, and rules lived in chat instead of in a gate that blocks delivery.
+- Clipped endings → cuts trusted Whisper word ends; no decay measurement. False starts / "because you, you" → whole-file transcript smooths restarts, and a real repeat was explained away as a glitch. Caption overlap / edge clipping / awkward crops → motion checked on stills, not every frame; the Shot component allowed partial crops; promo transitions (±1300 px whips, ×5 zooms) are off-frame by design. Idle graphics → windows sized to sentences, not animations. Rings → inherited promo-kit element never checked against his taste. Unfinished thought / throat clear / duplicate "it's free" → no sentence-end, non-word-blip or message-dedupe step. Devon vs Daniel → speaker never confirmed. FS B-roll → first pass built minimal instead of from the approved style.
+- **Gate:** `tools/chainlink_preqc.py` must PASS before delivery: duration <90 s, end ≤0.8 s after last caption, −15±1 LUFS, decay at every out-point (FAIL <12 dB under speech peak, WARN <20 dB/floor+10), ±1.2 s no-prompt transcription at every join + 3.5 s scan of the whole render (repeats, partial restarts, fillers, cut-off words; confirmed by two offset windows → FAIL, unconfirmed → WARN and listen), graphics-only every-frame checks: 48 px margin, caption box y1450–1720 while captions are on, overflow/clip-path-off diff, frozen (FAIL ≥0.5 s) / drift-only (WARN ≥1.5 s) holds.
+- Any FAIL is fixed, not explained away.
+
+## 12. Talking-head A-roll, silence, and later graphics notes (22 Oct – 29 Nov 2026)
+
+### Silence calibration (approved, Chainlink C0009 v4, 22 Oct 2026)
+This is the approved pause rule. It sits on top of §7 / audio.md §7a (never clip onsets or tails; decay each out-point to the noise floor).
+- Micro-cut **only pauses longer than about 0.5 s**.
+- Keep about **0.26 s of room** at each cut: **0.12 s after the tail, 0.14 s before the next onset**. Use the same handles at joins.
+- Start the first word within **0.15 s**. End about **0.3 s** after the last word.
+- Keep natural breathing room around every word.
+The earlier build-script numbers in §1 (cut silence ≥350 ms, keep 40–55 ms) are too tight against this calibration. Prefer the C0009 handles on new talking-head work.
+
+### Sentence-level A-roll
+- Cut at **sentence level from one complete take**. In and out in real silence; no fragments of a second take glued onto a first.
+- An earlier shorthand was "joins of ~0.1–0.15 s silence plus a breath." The approved C0009 handles above are the measured version; do not go tighter than those.
+- **Hard cuts only** is Daniel's later stated preference for talking-head picture (29 Nov 2026): no J or L cuts, and a face jump is a "janky cut." Older c0140–c0142 build scripts used a J-cut offset at *segment boundaries*; do not bring that back on new work unless he asks. Eye pinning (§2) still applies: same face position, eyes at y≈440 of 1920, head high in the frame, rule of thirds.
+- Confirm who is on camera (Daniel or Devon) before applying speaker copy. For Devon, use his voice and phrasing; bounty example = **"free cover for a night."**
+
+### Music under talking-head voice
+- Duck the bed about **5–6 dB under voice**. Hit loudness by **raising the voice**, never by lifting the music under speech.
+
+### Graphics timing and Chainlink-only motion taste
+- Graphics land about **0.1–0.2 s before their keyword**. A striking figure gets its own graphic. Floating cards and full-screen inserts may coexist.
+- Brand accents for this client are **pink and teal**.
+- Show dashboard / app screens in **dark mode**.
+- **Graphics-only explainers** (no talking head): do not drop raw screen captures into the edit. Learn the real interface, then build dark-mode animations that stay faithful to its logic and wording. Plain viewer-facing wording, not dashboard jargon. Shape: problem → solution → payoff; one idea per beat; headline first, then UI; full sentences held at least **3 s**, key numbers at least **2 s**.
+- No left-to-right sweeping highlights. No constant bouncing or scale bumps (gentle drift is fine). No circular / oval / tap-circle highlights (already §10). Every graphic stays inside the safe margin for its whole move.

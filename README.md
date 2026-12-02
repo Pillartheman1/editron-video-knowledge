@@ -7,23 +7,26 @@
 
 **Purpose.** This repo teaches **Grok Build**, a coding agent that edits Daniel Klabunde's videos directly in **DaVinci Resolve** (scripting API, timelines, colour nodes), how Daniel wants his edits made. It is compiled from the real working notes of the earlier edits: the editing style guide, the grade notes, every project `PROGRESS.md`, the Zaidi brand notes, the approved caption scripts and the Chainlink edit brief. Nothing here is invented. Where something is unknown or only inferred, it is marked **UNKNOWN** or **ASSUMPTION**.
 
-Clients covered: **Zaidi Jewelers** (a jewelry store launch campaign: vertical Reels) and **Chainlink** (Daniel's nightlife CRM app: talking-head promos with Daniel and Devon).
+Clients covered: **Zaidi Jewelers** (a jewelry store launch campaign: vertical Reels, including the Nov 2026 event tour), **Chainlink** (Daniel's nightlife CRM app: talking-head promos with Daniel and Devon, plus graphics-only explainers), and **Klabunde Media (KMC)** (Daniel's own company; notes in `clients/kmc.md`). Portfolio showcases for his own projects are in `portfolio-showcase.md` and are not client work.
 
 ## Reading order
 1. `shot-selection.md`: **the most important file.** Every shot rule Daniel has given, plus the checklist.
 2. `workflow-and-qc.md`: how a job runs, the feedback history (each correction and the rule it became), frame-exact cutting, the pre-delivery QC and how to deliver.
-3. `clients/zaidi.md` or `clients/chainlink.md`: client-specific rules (brand, captions, pacing, music).
-4. `color-grading.md`: Daniel's three measured Zaidi grades and which look to use. These are pixel estimates. **Learn from his real Resolve node trees once you have them.**
-5. `audio.md`: music start, loudness, SFX, ADR/lip-sync swaps, phone EQ, dereverb.
-6. `resolve-notes.md`: how to translate all of this into Resolve. Read it before writing any Resolve script.
-7. `luts/`: the three fitted `.cube` LUTs.
-8. `LEARNINGS.md`: the live session log from Resolve (RH-4 on 18 Oct 2026, including his real node tree). It is not a style rule. Promote a line into the file that owns the topic only after Daniel confirms it. In the local skill those style files live under `references/`; in this repo they are the files at the root.
+3. `clients/zaidi.md`, `clients/chainlink.md`, or `clients/kmc.md`: client-specific rules (brand, captions, pacing, music). Chainlink first-pass and retro: `clients/chainlink-first-pass.md`, `clients/chainlink-retro.md`.
+4. `portfolio-showcase.md`: demos for Daniel's own portfolio projects (grid-and-card style, exact accents, exact wording).
+5. `color-grading.md`: Daniel's three measured Zaidi grades and which look to use. These are pixel estimates. **Learn from his real Resolve node trees once you have them.**
+6. `audio.md`: music start, loudness, SFX, ADR/lip-sync swaps, phone EQ, dereverb, talking-head silence calibration.
+7. `resolve-notes.md`: how to translate all of this into Resolve. Read it before writing any Resolve script.
+8. `luts/`: the three fitted `.cube` LUTs.
+9. `tools/`: delivery gates, including `tools/chainlink_preqc.py`.
+10. `LEARNINGS.md`: the live session log from Resolve (RH-4 on 18 Oct 2026, including his real node tree). It is not a style rule. Promote a line into the file that owns the topic only after Daniel confirms it. In the local skill those style files live under `references/`; in this repo they are the files at the root.
 
 ## Standing preferences (apply to every job)
 - **Footage** lives on Daniel's **T7 Shield** external drive, organised by client (e.g. `/Volumes/T7 Shield/Client footage/Zaidi/Zaidi 2/Videos/C0xxx.MP4`).
 - **Scripts** live in **Google Keep ("the Keep")** or **Notion** (Zaidi shotlists are Notion rows).
-- **Everything is vertical.** Footage is shot vertical and the edits are fully vertical (1080×1920 deliverables; 4K masters are 2160×3840). Some Zaidi clips are recorded sideways and need rotating (ffmpeg `transpose=2`).
+- **Client Reels are vertical.** Footage is shot vertical and those edits are fully vertical (1080×1920 deliverables; 4K masters are 2160×3840). Some Zaidi clips are recorded sideways and need rotating (ffmpeg `transpose=2`). Portfolio showcases are typically 16:9 (1080p). The KMC reference was 4:3. Use the format the brief or the reference uses.
 - **Daniel grades himself.** Build should learn from his graded files and, once available, his Resolve node trees, rather than inventing looks.
+- **His corrected export is picture lock.** Later passes (music, captions, logo) go on top. Do not re-stabilize, recut, or regrade that file.
 - **No repeated B-roll** in one edit, ever.
 - **Something is always on screen / always happening.** No dead air, no empty establishing opener.
 - **Full sentences stay on screen at least ~1.5 s** (45 frames at 30 fps).
@@ -46,3 +49,15 @@ Daniel asked to "learn from everything we worked on today". Today's rules were a
 - `resolve-notes.md` (end): Studio vs Lite, scripting doesn't connect, +90 / 0.5625, API name fix, his node tree.
 - `clients/zaidi.md` §11, `clients/chainlink.md` §10.
 `LEARNINGS.md` (Build's session log) stays the evidence for every RH-4 number; these sections cite it as L§n and promote its findings because Daniel asked.
+
+## Dec 1 2026 consolidation
+Daniel asked to update this repo with recent learnings. The last GitHub update was 6 Nov 2026 (the generation wing). These sections were added or extended from work through 29 Nov 2026, plus the 18–19 Oct Chainlink retrospective and KMC notes that had never been pushed:
+- `clients/zaidi.md` §12: event-tour picture lock, Hope music bed, super-simple captions, logo over live footage, last beat on the last frame.
+- `audio.md` §8–§10: −14 LUFS / TP under −1.5 dBTP, talking-head duck and silence calibration, tour music in-point.
+- `shot-selection.md` §6 and the documentary eyeline note: wide/medium/close, gesture-matched B-roll, raw-package takes, off-lens delivery.
+- `workflow-and-qc.md`: picture-lock workflow, feedback rows, end-logo and wording QC, review patterns.
+- `clients/chainlink.md` §11–§12, plus `clients/chainlink-retro.md`, `clients/chainlink-first-pass.md`, `tools/chainlink_preqc.py`.
+- `clients/kmc.md`, `portfolio-showcase.md`.
+- `generation/LEARNINGS.md`: transferable method flags from later Blender / generation runs, without pasting the locked benchmark.
+
+Portrait / photo-compositing work is still off public pages, so it is not in this update.

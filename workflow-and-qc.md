@@ -8,7 +8,8 @@
 5. **Build** from 4K sources, crop/track, grade (his LUT by footage type), captions, mix.
 6. **QC** (section 5), contact sheet + reference-vs-ours still.
 7. **Deliver** with a report: what changed, timings, anything that didn't fit, flagged shots, assumptions. Update the project `PROGRESS.md`.
-8. **Daniel grades** the approved cut himself; later passes (text, logo, trims) go **on top of his graded file** without changing his grade or edit.
+8. **Daniel grades** the approved cut himself; later passes (text, logo, music, trims) go **on top of his graded file** without changing his grade or edit.
+9. **If he sends a corrected export, that file is picture lock.** Do not re-stabilize, recut, or regrade it, even when an earlier brief said "no stabilization" or a different trim. His choices in the export win. Align any existing VO to the new picture by cross-correlation. See `clients/zaidi.md` §12.
 
 Files are versioned `name_vN.mp4`, never overwritten; the build script for each version is kept (`render3.py`, `plan3.json`…). Earlier attachments sometimes didn't exist at the filename given in the brief; the file that arrived with the brief (by timestamp) was used and **flagged** each time.
 
@@ -43,6 +44,11 @@ Files are versioned `name_vN.mp4`, never overwritten; the build script for each 
 | Phone Reel v9 | "Westwood" dropped out; make her sound like a phone | Gain over the whole piece; phone EQ chain |
 | Phone Reel v10 | Echo on her voice | Dereverb raw take (WPE → DeepFilterNet), no added reverb |
 | Chainlink promos | Face jumped between takes; slow stat scenes; soda caption; analytics shown as real | Eye pinning; cut slow scenes; realistic content; SAMPLE DATA / COMING SOON tags |
+| Chainlink C0009 v4 | Approved silence calibration (22 Oct 2026) | Cut only pauses ≳0.5 s; keep 0.12 s after the tail and 0.14 s before the onset; never clip onsets or tails |
+| Zaidi event tour v5 | Remove original clip audio; remove any and all stabilization | VO only, no room-tone bed, no camera audio; no stab until / unless he sends a corrected export |
+| Zaidi event tour v6 | His stab-corrected export plus "Hope" | His export is picture lock; start Hope at the second drop; duck ~4 dB; −14 LUFS, TP under −1.5 dBTP |
+| Zaidi event tour v7–v8 | Captions super simple except the first Welcome line; bring the logo in sooner so the video does not look like it freezes | Plain cream lines after the styled open; logo cross-fades over live moving footage, not a freeze; last music beat on the last frame; confirm with frame differencing |
+| QuickPanel demo v2 | Showcase style, Software green, cut up the recording, no window bars, exact marketplace wording | `portfolio-showcase.md`; accent hex exact; real screens only |
 
 ## 4. Mistakes Daniel had to correct, and how to avoid them
 | Mistake | Avoid it by |
@@ -58,6 +64,11 @@ Files are versioned `name_vN.mp4`, never overwritten; the build script for each 
 | Framing looser than the reference | Reference-vs-ours still before delivery; crop from 4K |
 | Wrong action direction (take-outs) | Before/after bowl comparison per hand visit |
 | Inventing typography | Reuse the approved caption roles; measure spacing in pixels |
+| Re-stabilized or recut his corrected export | Treat that file as picture lock; only add music, captions, logo |
+| End logo on a freeze / still plate | Cross-fade over live frames; frame-difference the last seconds |
+| Marketplace or listing copy overstated | Quote the real status exactly ("submitted… approved and verified" is not "available") |
+| Showcase accent close-but-not-exact; window chrome left on | Match the section hex; drop header bars that are not part of the product |
+| Talking-head pauses cut too tight | C0009 calibration: only pauses ≳0.5 s, 0.26 s of room at joins |
 
 ## 5. Pre-delivery QC checklist
 1. Resolution 1080×1920 (or 2160×3840 for masters on his 4K grade), 29.97 (Zaidi) or 30 (Chainlink) fps; frame count as planned; length matches the brief/reference.
@@ -70,6 +81,10 @@ Files are versioned `name_vN.mp4`, never overwritten; the build script for each 
 8. Text: exact words, ≥1.5s for sentences, safe zones (10–80% height, right buttons), clear of face/hands/jewelry by pixel test, captions match the audio.
 9. Chainlink: real screens only, tags, safe zones, no overlaps, eye pin without edge exposure.
 10. Contact sheet + reference-vs-ours still made and looked at; PROGRESS.md updated; risky shots and assumptions listed in the report.
+11. If the job sits on his corrected export: picture is stream-copied or otherwise unchanged; VO alignment checked by correlation; no new stab or grade.
+12. If there is an end logo: the last seconds are frame-differenced and still moving under the fade; the last music beat lands on the last frame.
+13. Talking-head: C0009 silence handles; `tools/chainlink_preqc.py` PASS when the job is Chainlink.
+14. Showcase / portfolio demo: accent hex, marketplace wording, real screens, no extra window chrome (`portfolio-showcase.md`).
 
 ## 6. Delivering
 - **Masters:** 4K on top of his grade: HEVC 10-bit (`libx265 -crf 10–12 -pix_fmt yuv420p10le -tag:v hvc1`), bt709 tags, audio stream-copied from his file.
@@ -117,3 +132,16 @@ What he catches, in rough order of frequency. Each one has cost a version.
 | **Story over matching** | RH-4: rebuilt v1's montage into an action-led story | Does every shot have a verb? Is the prop carried? Jewelry on an acting hand? |
 | **Over-processing** | Foley "terrible" (RH-4); "Paper SFX too much" (Zaidi 5); "abysmal" regrade (Zaidi outdoor) | Default minimal: no SFX, conservative grade. |
 | **Pacing and length** | choppy/slow (Zaidi 4); Chainlink under 90 s | Shot-length table vs targets; total length vs brief. |
+| **Picture lock** | Tour v6: use his corrected export as-is | Do not restab, recut, or regrade a file he already finished. |
+| **Frozen end card** | Tour v7→v8: logo arrived after the picture had already stopped | Logo over live footage; frame-difference the close. |
+| **Exact public wording** | QuickPanel: not "available" until listed | Compare every status line to the real state. |
+
+## 10. Nov 2026 lessons (tour, talking-head, showcases)
+
+Dated additions from 22 Oct–29 Nov 2026. Details live in the files named here; this section is the workflow pointer.
+
+- **Picture lock:** `clients/zaidi.md` §12. His corrected export wins over an earlier brief.
+- **End-logo freeze:** do not let the video look like it stops when the logo appears. Cross-fade over moving frames; QC with frame differencing.
+- **Silence calibration:** `audio.md` §9, `clients/chainlink.md` §12. Chainlink finals also still need `tools/chainlink_preqc.py` PASS (`clients/chainlink-first-pass.md`).
+- **Portfolio showcases:** `portfolio-showcase.md`. Approval before anything is treated as site-ready.
+- **Raw packages:** long steady takes only; trim handling off both ends (`shot-selection.md` §6).

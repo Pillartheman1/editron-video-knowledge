@@ -101,6 +101,7 @@ See `color-grading.md`. Short version: Daniel grades the finals himself. Use his
 | Zaidi 7 | Single shot: hand + rings on a steering wheel in sun with flares, 11.01s | v2 (graded by Daniel) |
 | Zaidi 8 (RH-3) | Removing jewelry into a bowl, lying down reading, 20.12s | v3 graded by Daniel; v5_graded adds title + logo |
 | Phone Reel | Phone-call launch announcement (caller + automated voice), captions | v7 captions; ADR v8→v10 |
+| Event tour (Zaidi 3 launch) | Leena-guided venue tour: C0585 spine + gesture-matched B-roll, her VO, music, captions, logo | v8 for review (picture lock is Daniel's corrected export) |
 
 ## 11. Oct 18 2026: RH-4 and music lessons
 *Promoted Oct 18 2026 at Daniel's request ("learn from everything we worked on today"). Measurements stay in `LEARNINGS.md`; where a rule cites a section (e.g. L§13) that log is the evidence and wins on numbers.*
@@ -115,3 +116,43 @@ See `color-grading.md`. Short version: Daniel grades the finals himself. Use his
 
 ### Music
 - The client replaced many of Daniel's warm chill / deep-house picks on the posted Reels. **Choose from what was actually posted.** Instagram hides licensed audio when logged out, so ask Daniel for the track names. Candidate analysis: `/workspace/zaidi-music/an.py` (BPM, key, LUFS, energy jump). Posted Reels downloaded in `/workspace/zaidi-music/client/` (Oct 1–7 2026).
+
+## 12. Event tour (v5–v8, 23–29 Nov 2026)
+
+A guided-tour Reel of the launch event. Reference feel (a pop-up walk-through) but **not** a shot-for-shot copy: the spine is Leena's long one-take walk-and-point (C0585), cut with B-roll that matches the stop she is gesturing at and the words in her VO. Footage is under `Client footage/Zaidi/Zaidi 3/Launch event footage`. Frame rate 29.97 (30000/1001). Deliver 1080×1920 plus a 2160×3840 master.
+
+### Picture lock
+- **When Daniel delivers a corrected export, that file is picture lock.** Do not re-stabilize, recut, or regrade it. Music, captions, and the end logo go on top of his picture. v6–v8 used his Resolve HEVC Main 10 export (2160×3840, 2077 frames, 69.303 s): the same 36-shot v5 cut, with 21 frames off the head of shot 1 and 60 off the tail of the last shot. The daniel_zaidi8 LUT and vignette were already on his file.
+- His stabilization and reframing in that export **supersede** an earlier "remove all stabilization" brief. Until he sends a corrected export, the standing tour brief was: no stabilization, no camera audio, no room-tone bed.
+- Leave mid-word trims he made (the 21-frame head trim clips the first ~0.33 s of "Welcome") unless he asks to restore them.
+- Align his VO stem to the new picture by cross-correlation (v6: +0.7007 s) rather than trusting an In value.
+
+### Tour-specific picture rules
+- **No original clip / camera audio.** Leena's cleaned VO only. No room-tone bed, no SFX.
+- **B-roll is gesture- and word-matched.** Each stop's coverage lands on the line she is speaking, not merely nearby in the tour.
+- **Wide, medium, and close** at a stop when the footage has all three, in whatever order cuts best (not a fixed W–M–C sequence). Skip a size that does not exist rather than stretching a weak angle.
+- Open on people and action, not a weak establishing plate (v3 replaced a mirror-only open with guests/florals, then the doors, then the gold welcome sign).
+
+### Music and mix (v6 onward)
+- Daniel named the bed for this tour: **Hope** by André Aguado (Epidemic Sound, 119 BPM). When he names a track, use that track. The general rule (choose from tracks actually posted on the brand's Instagram) is the default when *you* are picking.
+- Start at the **second drop**, the downbeat where the kick returns after the mid-track breakdown: **131.134 s (bar 65)**. Duck about **4 dB under speech** (music about −23.5 LUFS under VO, about −20 in the gaps).
+- Mix **−14 LUFS** integrated, true peak **under −1.5 dBTP** (v6/v7 measured −14.0 / −1.6; v8 delivers −14.1 / −1.7). 48 kHz, AAC 320k on the share and master audio.
+- **The last music beat lands on the final frame.** Extend or trim the logo hold so that is true, then let the song do a short natural fade over that hold only. Do not start the fade so early that the last beat dies before the last frame.
+
+### Captions (v8, approved direction)
+- **Keep captions super simple**, except the first block. Block 1 ("Welcome to / Zaidi Jewelers / launch party") keeps the large gold Libre Baskerville stack. Blocks after that are sentence-case cream Libre Baskerville Regular, one or two short lines, no gold, no hierarchy, no settle animation; the block cuts on all at once.
+- Nothing on screen during spoken pauses; no overlap. Full lines still need comfortable duration (v7's shortest block was 1.66 s).
+- Get the last line off before the logo is fully on (v8: last line faded out at 68.25 s, 0.35 s fade). Sit captions and the logo in different vertical zones.
+- Caption timing comes from a word-level transcript of the VO, offset onto the picture-lock timeline. If the script wording differs (hors d'oeuvres), use the script wording.
+
+### End logo (v8, the freeze lesson)
+- Use the **real** site logo, cream-tinted, never redrawn. On 4K, 1100 px wide was the approved size; centre it (v8: about 43% height).
+- **Bring the logo in over live footage** so the video never looks like it freezes. Cross-fade starts during the thank-you / end of VO (v8: 66.800 s, frame 2002) and is full just after the VO ends (68.999 s, frame 2068). Each frame of the treated plate is computed from the **moving** picture (darken / blur / vignette of that frame), not from a freeze frame or a Ken Burns push on a still.
+- Live footage continues under the full logo through the last frame of his picture lock. After that, the already-darkened plate may fade to black behind the logo for a short hold (v8: 1.30 s / 39 frames; total 2116 frames = 70.604 s) so the last Hope beat lands on the last frame.
+- **QC with frame differencing** on the last seconds. v8: continuous motion through the live logo fade (MAD min 1.9 on the last live frames; no near-zero diffs while the picture is live). A freeze hold will show a run of near-zero frame-to-frame difference and should be rejected.
+
+### Versions
+- v5: VO-only, no stab, no camera audio, on the v4 cut (2158 frames). Superseded as picture once his corrected export arrived.
+- v6: his picture lock + Hope.
+- v7: styled captions + a freeze-style end card (logo over a darkened still, video extended 69 frames). He asked to simplify the captions and bring the logo in sooner.
+- v8: simple captions except the opening line; logo cross-fade over live footage; last beat on the last frame. For review.

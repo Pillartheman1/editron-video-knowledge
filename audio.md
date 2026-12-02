@@ -79,3 +79,30 @@ See `clients/chainlink.md` §8: HPF 70, afftdn, match EQ, loudnorm −16. 8 ms f
 - **Lesson:** the client replaced many of Daniel's warm chill / deep-house picks on the posted Reels. Base music choices on the tracks actually posted on @zaidijewelers, not on Daniel's original drafts.
 - **Why:** what the client posts is the approved taste; drafts were overridden.
 - **Gotcha:** Instagram hides licensed audio when logged out (the downloaded posts in `/workspace/zaidi-music/client/` have no track/artist metadata). **Ask Daniel for the track names** of posted Reels instead of guessing from audio. Analysis script for BPM/key/LUFS/energy-jump: `/workspace/zaidi-music/an.py`.
+
+## 8. Loudness and ducking, later confirmed (Oct–Nov 2026)
+
+The older Zaidi entry in §2 (`loudnorm=I=-14:TP=-1`, with some measured finals reading about −12 LUFS) is historical. Current delivery practice, confirmed on the event tour and on talking-head / showcase mixes:
+
+- **Target −14 LUFS** integrated, true peak **under −1.5 dBTP** (tour v6/v7: −14.0 / −1.6; v8 delivers −14.1 / −1.7). Showcase demos used the same integrated target (CyberBoard ≤ −1 dBTP).
+- Always confirm with ebur128 (or equivalent) on **both** the 1080 share and the 4K master, and check A/V duration and lag against the picture-lock / VO stem.
+- **Talking-head beds:** duck about **5–6 dB under voice**. Hit the integrated target by raising the voice, never by turning the music up under speech.
+- **VO + music (event tour):** duck about **4 dB under speech** from the VO envelope (v6: 20 ms attack, 280 ms release). Music sat about −23.5 LUFS under VO and about −20 in the gaps. A small overall trim (0.2 dB on v6) was used so VO+music, not the VO alone, hit −14.
+- Remove limiter / resample delay so picture-lock stays tight (v6: 6.00 ms / 288 samples taken back out; delivered AAC lag vs VO = 1 sample / 0.02 ms).
+
+## 9. Talking-head silence calibration (Chainlink C0009 v4, approved 22 Oct 2026)
+
+Use this on talking-head A-roll. It does not relax §7a (never clip onsets or tails; 120–250 ms decay to the floor).
+
+- Cut only pauses **longer than about 0.5 s**.
+- At each cut and join keep **~0.26 s of room**: **0.12 s after the tail, 0.14 s before the next onset**.
+- First word of the piece within **0.15 s**. Last word: hold about **0.3 s** after it.
+- Keep natural breathing room around every word.
+
+The older §6 / clients/chainlink.md §1 script values (cut silence ≥350 ms, 40–55 ms handles) cut too close. Prefer this calibration.
+
+## 10. Event-tour music (Zaidi, v6–v8, 29 Nov 2026)
+
+- Daniel named **Hope** by André Aguado (Epidemic Sound, 119 BPM) for this tour. Start at the **second drop: 131.134 s, bar 65** (kick returns after the mid-track breakdown). This is the "start at the main drop, on a beat" rule applied to a later drop when that section is the strongest full arrangement.
+- **Last music beat on the last frame**, with a short natural fade only over the closing logo hold. Lengthen or shorten that hold to make the beat land; do not fade the last downbeat away early. See `clients/zaidi.md` §12.
+- No SFX, no camera audio, VO-only under the bed.

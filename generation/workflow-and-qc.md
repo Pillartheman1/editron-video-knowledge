@@ -48,6 +48,9 @@ Structural guidance for this wing. These rows are not a history of corrections. 
 | Invented a lens, a look, or a character design and filed it as a rule | Keep it as **ASSUMPTION** on the job, or wait for a confirmed note |
 | Used a ripped official or commercial sound library | `audio.md`: only audio the brief licenses |
 | Stated an unverified Blender call as fact | Mark **ASSUMPTION** and confirm it against the installed version |
+| Called a short or failed run a complete recreation | Report the runtime and the misses; do not pad or rewrite the lock |
+| Broke a black visor or let a weapon/blade drift to "sell" a shot | Keep the approved visor and the grip constraint; flag residual glow or drift |
+| Launched a second long render after an interrupt | Resume finished frames; check worker PIDs first |
 
 ## 5. Pre-delivery QC checklist
 1. **Prompt unchanged.** The lock in the version folder matches the bytes that were frozen. The report says so.
@@ -66,6 +69,7 @@ Structural guidance for this wing. These rows are not a history of corrections. 
 - Codec, container, resolution, and frame rate follow the brief. If the brief is silent, record the choice as **ASSUMPTION** and hold it across comparable runs. House delivery numbers are **awaiting confirmed notes**.
 - Do not publish a render to a destination the brief did not name.
 - Do not include benchmark text in the report. If a future job is the benchmark recreation, name "the locked standing generation benchmark" and describe only the match and the miss.
+- Send each new benchmark version with a change / method / learning log. Session flags go in `LEARNINGS.md` in the same pass.
 
 ## 7. Practical environment notes
 - Blender's install path, version, GPU, and enabled add-ons are **UNKNOWN** on the machine that will run the job. The script prints `bpy.app.version_string` at start. **ASSUMPTION:** that attribute exists in background mode.
