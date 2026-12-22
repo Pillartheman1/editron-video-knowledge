@@ -106,3 +106,9 @@ The older §6 / clients/chainlink.md §1 script values (cut silence ≥350 ms, 4
 - Daniel named **Hope** by André Aguado (Epidemic Sound, 119 BPM) for this tour. Start at the **second drop: 131.134 s, bar 65** (kick returns after the mid-track breakdown). This is the "start at the main drop, on a beat" rule applied to a later drop when that section is the strongest full arrangement.
 - **Last music beat on the last frame**, with a short natural fade only over the closing logo hold. Lengthen or shorten that hold to make the beat land; do not fade the last downbeat away early. See `clients/zaidi.md` §12.
 - No SFX, no camera audio, VO-only under the bed.
+
+## 11. Carmel Tailoring music bed (Drive Projects 12 and 14; Video 1 Round 7, approved 22 Dec 2026)
+- Subtle jazzy / lo-fi bed, **starting immediately** (Round 7 used a 0.15 s fade-in).
+- Music around **−21 LUFS**, about **6–8 dB under** speech at about −13.5 LUFS. Total about **−13 LUFS** (Round 7: −13.3 LUFS integrated, −1.3 dBTP).
+- **2–3 s end fade-out** (Round 7: 2.2 s).
+- This differs from the Zaidi −14 LUFS target; use the client's own reference.

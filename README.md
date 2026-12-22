@@ -7,12 +7,12 @@
 
 **Purpose.** This repo teaches **Grok Build**, a coding agent that edits Daniel Klabunde's videos directly in **DaVinci Resolve** (scripting API, timelines, colour nodes), how Daniel wants his edits made. It is compiled from the real working notes of the earlier edits: the editing style guide, the grade notes, every project `PROGRESS.md`, the Zaidi brand notes, the approved caption scripts and the Chainlink edit brief. Nothing here is invented. Where something is unknown or only inferred, it is marked **UNKNOWN** or **ASSUMPTION**.
 
-Clients covered: **Zaidi Jewelers** (a jewelry store launch campaign: vertical Reels, including the Nov 2026 event tour), **Chainlink** (Daniel's nightlife CRM app: talking-head promos with Daniel and Devon, plus graphics-only explainers), and **Klabunde Media (KMC)** (Daniel's own company; notes in `clients/kmc.md`). Portfolio showcases for his own projects are in `portfolio-showcase.md` and are not client work.
+Clients covered: **Zaidi Jewelers** (a jewelry store launch campaign: vertical Reels, including the Nov 2026 event tour), **Chainlink** (Daniel's nightlife CRM app: talking-head promos with Daniel and Devon, plus graphics-only explainers), **Klabunde Media (KMC)** (Daniel's own company; notes in `clients/kmc.md`), and **Carmel Tailoring** (Moon's store-walkthrough videos with A-roll plus heavy B-roll; notes in `clients/carmel-tailoring.md`). Portfolio showcases for his own projects are in `portfolio-showcase.md` and are not client work.
 
 ## Reading order
 1. `shot-selection.md`: **the most important file.** Every shot rule Daniel has given, plus the checklist.
 2. `workflow-and-qc.md`: how a job runs, the feedback history (each correction and the rule it became), frame-exact cutting, the pre-delivery QC and how to deliver.
-3. `clients/zaidi.md`, `clients/chainlink.md`, or `clients/kmc.md`: client-specific rules (brand, captions, pacing, music). Chainlink first-pass and retro: `clients/chainlink-first-pass.md`, `clients/chainlink-retro.md`.
+3. `clients/zaidi.md`, `clients/chainlink.md`, `clients/kmc.md`, or `clients/carmel-tailoring.md`: client-specific rules (brand, captions, pacing, music). Chainlink first-pass and retro: `clients/chainlink-first-pass.md`, `clients/chainlink-retro.md`.
 4. `portfolio-showcase.md`: demos for Daniel's own portfolio projects (grid-and-card style, exact accents, exact wording).
 5. `color-grading.md`: Daniel's three measured Zaidi grades and which look to use. These are pixel estimates. **Learn from his real Resolve node trees once you have them.**
 6. `audio.md`: music start, loudness, SFX, ADR/lip-sync swaps, phone EQ, dereverb, talking-head silence calibration.
@@ -61,3 +61,10 @@ Daniel asked to update this repo with recent learnings. The last GitHub update w
 - `generation/LEARNINGS.md`: transferable method flags from later Blender / generation runs, without pasting the locked benchmark.
 
 Portrait / photo-compositing work is still off public pages, so it is not in this update.
+
+## Dec 22 2026 consolidation
+Daniel asked to "Commit everything you've learned to memory/the repo" after approving Carmel Tailoring Video 1 Round 7 ("VERY GOOD! you nailed it"):
+- `clients/carmel-tailoring.md` (new): style references, shot hierarchy, B-roll selection, pacing, keyframing, music mix, open items (grade, captions, vertical version).
+- `shot-selection.md` §7: universal one-direction-per-B-roll-shot rule, smooth intentional takes, mouth-closed silent B-roll, judge motion from playback; checklist additions.
+- `workflow-and-qc.md` §3 feedback rows and §11: B-roll motion verification workflow (playback, optical flow, full-motion review) and QC additions.
+- `audio.md` §11: Carmel music bed levels and end fade.

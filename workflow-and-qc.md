@@ -49,6 +49,8 @@ Files are versioned `name_vN.mp4`, never overwritten; the build script for each 
 | Zaidi event tour v6 | His stab-corrected export plus "Hope" | His export is picture lock; start Hope at the second drop; duck ~4 dB; −14 LUFS, TP under −1.5 dBTP |
 | Zaidi event tour v7–v8 | Captions super simple except the first Welcome line; bring the logo in sooner so the video does not look like it freezes | Plain cream lines after the styled open; logo cross-fades over live moving footage, not a freeze; last music beat on the last frame; confirm with frame differencing |
 | QuickPanel demo v2 | Showcase style, Software green, cut up the recording, no window bars, exact marketplace wording | `portfolio-showcase.md`; accent hex exact; real screens only |
+| Carmel Tailoring Video 1 B-roll (20–22 Dec 2026) | B-roll "still really bad"; result "did not have nearly enough B-roll" | Judge motion in playback, not contact sheets; choose the strongest cinematic shots, not literal keyword matches; walkthroughs need lots of B-roll (`clients/carmel-tailoring.md` §1) |
+| Carmel Tailoring Video 1 Round 6 (22 Dec 2026) | Some B-roll shaky; pan shots included both directions; Moon's mouth moving in silent B-roll; more of his tour of the place | One camera direction per shot, cut before it slows or reverses; smooth intentional takes; mouth closed where possible; Moon's walkthrough is the majority of B-roll |
 
 ## 4. Mistakes Daniel had to correct, and how to avoid them
 | Mistake | Avoid it by |
@@ -145,3 +147,19 @@ Dated additions from 22 Oct–29 Nov 2026. Details live in the files named here;
 - **Silence calibration:** `audio.md` §9, `clients/chainlink.md` §12. Chainlink finals also still need `tools/chainlink_preqc.py` PASS (`clients/chainlink-first-pass.md`).
 - **Portfolio showcases:** `portfolio-showcase.md`. Approval before anything is treated as site-ready.
 - **Raw packages:** long steady takes only; trim handling off both ends (`shot-selection.md` §6).
+
+## 11. Dec 2026: Carmel Tailoring B-roll motion verification (universal)
+Details and client rules: `clients/carmel-tailoring.md`; shot rules: `shot-selection.md` §7.
+
+**Motion verification workflow** (validated on Carmel Round 7, approved 22 Dec 2026):
+1. **Map** all candidate B-roll takes and render timecoded review reels of the raw footage.
+2. **Watch in real motion** (`watchVideo` or equivalent playback), never sparse contact sheets alone, to find intentional, smooth takes and to see where each pan, sweep or pull-away starts, slows, stops and reverses.
+3. **Trim to one direction:** choose in/out points inside one fluid movement, ending before the camera decelerates, stops or reverses.
+4. **Confirm with optical flow** on each chosen window (Carmel used dense Farneback flow, median per-frame dx, dy and divergence). A good single-direction window has:
+   - direction consistency **same ≈ 1.00** (share of frames whose dominant-axis motion has the window's overall sign);
+   - **low jerk** (frame-to-frame change in speed close to its median, no spikes);
+   - **no zero-crossing** (signed speed along the dominant axis never flips sign).
+   Near-static windows with only a push-in naturally score lower on "same" because noise dominates the sign; judge those on jerk and playback.
+5. **Check the rendered cut:** run the same flow check per B-roll shot on the final export, then a **full-motion playback review** (`videoReview`) before delivery. On Round 7 this caught remaining fast pans, one dark shot and two shots where Moon's mouth was moving, which were swapped before delivery.
+
+**Pre-delivery QC additions:** every B-roll shot moves in one direction only; no shaky windows; silent B-roll avoids a visibly talking mouth where possible; for walkthroughs, the presenter's tour shots make up the majority of B-roll and gestures toward a feature are followed by its details.

@@ -94,3 +94,15 @@ Montage Reels (Zaidi 4/5): hard cuts on beats, ≥2 beats/shot still apply. Narr
 | 34 | Raw-footage client packages: long, full usable takes | **Deliver long, complete usable takes** (often 6–20 s+), only the steady intended shot. Never include the shaky setup or repositioning at the start or end of a clip (same instinct as rule 15, angle-finding). |
 
 Checklist additions for event / package work: did every stop that has W/M/C use all three? Does each cutaway match the words and the gesture? For a raw package, is every clip a full steady take with handling trimmed off?
+
+## 7. B-roll camera movement and silent B-roll (Carmel Tailoring, 22 Dec 2026; universal)
+Daniel gave these on Carmel Tailoring Video 1 and called the corrected Round 7 "VERY GOOD! you nailed it." The single-direction and motion-check rules apply to every client's B-roll.
+
+| # | Daniel's note | Rule |
+|---|---|---|
+| 35 | "when I'm getting these sort of panning shots, I pan both directions, just in case… You frequently pull that whole thing, so… we'll see the camera move to the right and then stop and move to the left. We don't want both movements in there, that's kind of jarring." | **One direction per B-roll shot.** Cameramen often shoot pans, sweeps, tilts and pull-aways in both directions back-to-back (left-to-right then right-to-left). Trim every B-roll shot to **one single fluid direction** and cut **before the camera slows, stops or reverses**. Never include both directions, or the turnaround between them, in one shot. |
+| 36 | "some of the footage is a little bit shaky in here" | **Pick intentional, smooth takes.** Reject windows with handheld wobble, and windows where the framing bobs out and back (e.g. a sign that drifts out of frame and returns). Replace, don't rescue (rule 2). |
+| 37 | "frequently the shots of moon showing off… his mouth will be moving… try and avoid shots where we can see his mouth moving… that is a lower priority than… smoothness of the camera" | **Silent B-roll should not show the presenter talking.** Where possible, avoid silent B-roll in which the presenter's mouth is visibly moving under the A-roll or VO audio; prefer mouth closed or face turned away. Lower priority than smoothness and single-direction motion; sometimes unavoidable, so flag it when kept. |
+| 38 | B-roll judged from sparse contact sheets (diagnosis Daniel agreed with, 21 Dec) | **Judge motion from real playback.** Contact sheets and sparse frame strips can't show a reversal, a slow-down or shake. Watch each candidate window in motion, and confirm direction with optical flow (see `workflow-and-qc.md` §11). |
+
+Checklist additions for B-roll with camera movement: does the shot contain only one camera direction from in to out? Does it end before the camera slows, stops or reverses? Is it free of handheld wobble? In silent B-roll, is the presenter's mouth closed or turned away (or flagged if not)? Was the window checked in motion playback and by optical flow, not only on a contact sheet?
